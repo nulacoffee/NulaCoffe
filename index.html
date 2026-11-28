@@ -1,0 +1,201 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kafe</title>
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Pacifico&family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap);
+:root{--bg:#11201a;--card:#1b2c25;--ink:#f3efe6;--accent:#c9a45c;--line:color-mix(in srgb,var(--ink) 14%,transparent);--mute:color-mix(in srgb,var(--ink) 60%,transparent)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Jost,system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:600px;margin:0 auto;padding:16px 18px 110px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+button{font:inherit;font-weight:500;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:var(--bg);cursor:pointer}
+.gh{background:none;border:1px solid var(--line);color:var(--ink)}.dg{color:#e8a090;border-color:#c98474}
+input,select,textarea{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin:4px 0;background:var(--card);color:var(--ink)}
+input[type=checkbox],input[type=radio]{width:auto;margin:0 8px 0 0}
+input[type=color]{padding:2px;height:42px}#pr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ban{background:var(--accent);color:var(--bg);text-align:center;padding:9px;font-weight:500;font-size:.9rem}.brand{text-align:center;padding:30px 0 10px}.brand h1{font:400 clamp(2.3rem,10vw,3.2rem)/1.2 Pacifico,cursive;color:var(--accent)}
+.mu{color:var(--mute);font-size:.88rem;margin:6px 0 0}
+#ct,#tb{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:4;scrollbar-width:none}
+#tb{top:52px}
+.chip{background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 16px;white-space:nowrap}.chip.on{border-color:var(--accent);color:var(--accent)}
+section h2{font-size:1.8rem;color:var(--accent);margin:22px 0 4px;scroll-margin-top:60px}
+.item{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tile{flex:none;width:72px;height:72px;border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:1.8rem;object-fit:cover}
+img.tile{cursor:zoom-in}.info{flex:1;min-width:0}.info h3{font-size:1.3rem;line-height:1.2}.info p{margin:2px 0;color:var(--mute);font-size:.85rem}.info p:empty{display:none}.info b{color:var(--accent);font-weight:500}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}
+#cb{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:6;padding:13px 26px;box-shadow:0 10px 30px #0008}
+.ov{position:fixed;inset:0;background:#000b;z-index:9;display:flex;justify-content:center;align-items:flex-end}#zm{align-items:center}
+.sh{background:var(--bg);width:min(480px,100%);max-height:92%;overflow:auto;padding:20px;border-radius:18px 18px 0 0}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:10px 0}legend{color:var(--accent);padding:0 6px}
+.op{display:flex;align-items:center;padding:7px 4px}.op span{margin-left:auto;color:var(--accent)}
+.steps{display:flex;gap:5px;margin:10px 0}.steps span{flex:1;text-align:center;font-size:.72rem;padding:6px 2px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.steps .on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.cl{background:var(--accent);color:var(--bg);text-align:center;padding:9px;border-radius:12px;margin:8px 0;font-weight:500}
+.s-new{border-left:5px solid var(--accent)}.s-done,.s-cancelled{opacity:.5}.up{color:#ff8a6b;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc{display:grid;grid-template-columns:84px 1fr;gap:10px}.pc .tile{width:84px;height:84px}.pc.out{opacity:.65}.pc>div:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.pc textarea{grid-column:1/-1}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px 4px 3px 14px;margin:0 6px 8px 0}.pill button{background:none;color:var(--mute);padding:2px 9px}
+#zm img{max-width:94%;max-height:90%;border-radius:14px}
+#tt{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);padding:8px 16px;border-radius:10px;z-index:20}
+</style>
+
+<!-- MENÜ (müşteri) -->
+<div id="m"><div id="camp"></div><main class="wrap"><div class="brand"><h1 id="nm"></h1><p class="mu" id="ds"></p><p class="mu">Siparişiniz adresinize getirilir, ödeme kapıda.</p></div>
+<div id="cl" class="cl" hidden>Şu an sipariş almıyoruz. Menüye göz atabilirsiniz.</div><div id="trk"></div><nav id="ct"></nav><div id="pl"></div></main>
+<button id="cb" hidden>Sepeti gör <b id="cn">0</b></button>
+<div class="ov" id="cart" hidden><div class="sh"><div class="row"><h2>Sepetim</h2><button class="gh" id="cx">Kapat</button></div><div id="items"></div><div id="tot"></div>
+<form id="f"><input name="name" placeholder="Ad soyad" required><input name="phone" type="tel" placeholder="Telefon" pattern="[0-9 +]{10,15}" required><textarea name="addr" placeholder="Açık adres (mahalle, sokak, bina, daire)" required></textarea><textarea name="note" placeholder="Sipariş notu (isteğe bağlı)"></textarea><p class="mu">Ödeme kapıda: nakit veya kart.</p><button id="sb" style="width:100%">Siparişi ver</button></form></div></div>
+<div class="ov" id="op" hidden><div class="sh" id="ob"></div></div></div>
+<div class="ov" id="zm" hidden><img alt=""></div>
+
+<!-- GİRİŞ -->
+<div id="g" class="wrap" hidden><h2>Personel girişi</h2><p id="gm" class="mu"></p><button id="gb">Google ile giriş yap</button> <button class="gh" data-o="1">Çıkış</button></div>
+
+<!-- KASA  (adres sonuna #kasa) -->
+<div id="k" hidden><header><h2>Kasa</h2><span><button id="snd">🔕 Sesi aç</button> <button class="gh" data-o="1">Çıkış</button></span></header>
+<main class="wrap"><div class="box two"><label class="mu">Yeni sipariş sesi<select id="sn"></select></label><label class="mu">Değişiklik sesi<select id="se"></select></label></div><div id="ol"></div></main></div>
+
+<!-- YÖNETİM  (adres sonuna #yonetim) -->
+<div id="y" hidden><header><h2>Yönetim</h2><span><a href="#kasa">Kasa</a> <button class="gh" data-o="1">Çıkış</button></span></header>
+<main class="wrap"><nav id="tb"><button class="chip on" data-t="mn">Menü</button><button class="chip" data-t="kp">Kampanyalar</button><button class="chip" data-t="ay">Ayarlar</button><button class="chip" data-t="pe">Personel</button></nav>
+<section id="t-mn"><div class="box"><h3>Kategoriler</h3><div id="yc"></div><form data-add="categories" style="display:flex;gap:8px"><input name="n" placeholder="Yeni kategori" required><button>Ekle</button></form></div>
+<details class="box"><summary>＋ Yeni ürün</summary><form data-add="products"><input name="name" placeholder="Ürün adı" required><div class="two"><input name="price" type="number" step="any" placeholder="Fiyat (₺)" required><select name="cat" id="pcs" required></select></div><label class="mu">Fotoğraf (isteğe bağlı)<input type="file" name="img" accept="image/*"></label><button>Ürünü ekle</button></form></details>
+<div id="imp" class="box" hidden><p class="mu">Henüz ürün yok. Nula Coffee örnek menüsünü tek tıkla yükleyebilirsin, sonra fiyat ve fotoğrafları düzenlersin.</p><button data-imp="1">Örnek menüyü yükle</button></div><div id="yp"></div><input type="file" id="pf" accept="image/*" hidden></section>
+<section id="t-kp" hidden><form class="box" data-add="campaigns"><input name="title" placeholder="Kampanya adı" required><div class="two"><input name="pct" type="number" placeholder="İndirim %" required><input name="min" type="number" value="0" placeholder="Min. sepet (₺)"></div><button>Kampanya ekle</button></form><div id="kl"></div></section>
+<section id="t-ay" hidden><form class="box" data-set="1" id="ay"><input name="name" placeholder="Kafe adı"><input name="desc" placeholder="Kısa açıklama"><div class="two"><input name="fee" type="number" step="any" placeholder="Teslimat ücreti (₺)"><input name="min" type="number" step="any" placeholder="Bu tutar üzeri ücretsiz (0 = yok)"></div><label class="op"><input type="checkbox" name="open">Şu an sipariş alıyoruz</label><label class="op"><input type="checkbox" name="editSound">Müşteri siparişi değiştirince ses çal</label><p class="mu">Tema</p><div id="pr"></div><div class="two"><label class="mu">Arka plan<input type="color" name="bg"></label><label class="mu">Kart<input type="color" name="card"></label><label class="mu">Yazı<input type="color" name="ink"></label><label class="mu">Vurgu<input type="color" name="accent"></label></div><button>Kaydet</button></form></section>
+<section id="t-pe" hidden><form class="box" data-add="staff"><input name="email" type="email" placeholder="Google e-postası" required><select name="role"><option value="kasa">Kasa</option><option value="admin">Yönetici</option></select><button>Personel ekle</button></form><div id="sl"></div></section></main><div id="tt" hidden></div></div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import*as F from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import*as A from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+// 1) Firebase konsolundaki web uygulaması değerlerini yaz  2) OWNER = kafe sahibinin Google e-postası (küçük harfle)
+const CFG={apiKey:"AIzaSyBofxJlvGMfJw4Ebm3e0ALpOnt7meht1YE",authDomain:"nulacoffe-f4728.firebaseapp.com",projectId:"nulacoffe-f4728",storageBucket:"nulacoffe-f4728.firebasestorage.app",messagingSenderId:"827602990137",appId:"1:827602990137:web:8fbfa2453a187b20f5c9e8"},OWNER="nulacoffe1@gmail.com";
+const FILES={};// Kendi ses dosyaların için: {"Zil 1":"sesler/zil1.mp3"}
+const app=initializeApp(CFG),db=F.getFirestore(app),au=A.getAuth(app);
+const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),TL=n=>"₺"+(+n).toLocaleString("tr-TR"),D=(n,i)=>F.doc(db,n,i),C=n=>F.collection(db,n),today=()=>new Date().toLocaleDateString("sv-SE"),col=n=>F.getDocs(C(n)).then(s=>s.docs.map(d=>({id:d.id,...d.data()})));
+let S={name:"Nula Coffee",desc:"İyi kahve, güzel insanlar, nice sohbetler...",fee:0,min:0,open:true},cats=[],prods=[],camps=[],cart=[],cur,un,edit=0,pick,busy=0,user,role="",ctx;
+const HOLD=6e4,closed=()=>S.open===false;
+const TH={"Klasik":{bg:"#11201a",card:"#1b2c25",ink:"#f3efe6",accent:"#c9a45c"},"Sevgililer Günü":{bg:"#fff0f3",card:"#ffffff",ink:"#4a1626",accent:"#d6336c"},"Yılbaşı":{bg:"#f1f6f9",card:"#ffffff",ink:"#14301f",accent:"#c0392b"},"Anneler Günü":{bg:"#fdf4fb",card:"#ffffff",ink:"#3d1f3a",accent:"#a24fb0"},"Bayram":{bg:"#f3f7fb",card:"#ffffff",ink:"#12304a",accent:"#0f8b8d"},"Cadılar Bayramı":{bg:"#1b1423",card:"#2a2035",ink:"#f5ecff",accent:"#ff7a1a"}},applyTheme=t=>{for(const k of["bg","card","ink","accent"])if(t?.[k])document.documentElement.style.setProperty("--"+k,t[k])};
+const parse=t=>(t||"").split("\n").filter(l=>l.includes(":")).map(l=>{const k=l.indexOf(":"),g=l.slice(0,k).trim();return{g:g.replace(/\*$/,""),m:g.endsWith("*"),i:l.slice(k+1).split(",").map(x=>{const m=x.trim().match(/^(.*?)\s*\+\s*([\d.,]+)$/);return m?{n:m[1],p:+m[2].replace(",",".")}:{n:x.trim(),p:0}}).filter(x=>x.n)}}).filter(g=>g.i.length);
+const unit=l=>(prods.find(x=>x.id==l.id)?.price||0)+l.sel.reduce((a,s)=>a+s.p,0);
+// Örnek menü: Firebase'de hiç ürün yokken görünür, yönetimden ilk ürün eklenince kalkar
+let demo=0;const so=(a,b)=>(a.o??1e15)-(b.o??1e15);
+const DEMO=[["Dünya Kahveleri","Americano 130|Espresso 90|Affogato 170|Double Espresso 130|Cortado 150|Cappuccino 170|Caramel Macchiato 170|Latte Macchiato 170|Flat White 170|Cafe Latte 170|Caramel Latte 170|White Chocolate Mocha 170|Mocha 170|Toffeenut Latte 170|Vanilyalı Latte 170|Fındık Latte 170|Filtre Kahve 150"],
+["Soğuk Kahveler","Ice Americano 130|Ice Cafe Latte 160|Ice Caramel Latte 170|Ice White Mocha 170|Ice Mocha 170|Ice Toffenut Latte 170|Ice Vanilyalı Latte 170|Ice Strawberry Latte 170|Fıstıklı Latte 230|Fıstıklı Ice Latte 250"],
+["Kokteyl","Cosmopolitan 180|Pinacolada 180|Cindy 180|El Matador 180|Black Power 180|Bısmıl Kokteyl 180|Karışık Kokteyl 180|Mojito 170|Çilekli Mojito 180|Elmalı Mojito 180|Cool Lime 170|Berry Hibiskus 180|İtalyan Soda 160|Special 200"],
+["Sıcak İçecekler","Sıcak Çikolata 130|Beyaz Sıcak Çikolata 130|Salep 130|Karamelli Salep 130|Çikolatalı Salep 130|Çay 25|Ihlamur Çayı 100|Ada Çayı 100"],
+["Milkshake","Çilekli Milkshake 180|Çikolatalı Milkshake 180|Muz Milkshake 180|Oreo Milkshake 180|Karamel Milkshake 180|Vanilyalı Milkshake 180"],
+["Frozen","Ananas Frozen 170|Mango Frozen 170|Orman Meyveli Frozen 170|Kavun Frozen 170|Karpuz Frozen 170|Çilek Frozen 170|Nula Special Frozen 190"],
+["Soğuk İçecekler","Su 25|Sade Soda 60|Limonlu Soda 80|Churchill 100|Redbull 100|Limonata 130|Çilekli Limonata 140|Elmalı Limonata 140"],
+["Waffle","Kova Waffle 220|Kova Waffle + Limonata 320|Double Kova Waffle 400|Double Kova Waffle + 2 Limonata 600|Bardak Waffle 180"]];
+const mk=()=>{const c=[],p=[];DEMO.forEach(([n,t],i)=>{c.push({id:"c"+i,n});t.split("|").forEach((x,j)=>{const m=x.match(/^(.*) (\d+)$/);p.push({id:"p"+i+"_"+j,cat:"c"+i,name:m[1],price:+m[2],desc:""})})});return[c,p]};
+
+// ---------- ROTA / GİRİŞ ----------
+A.onAuthStateChanged(au,async u=>{user=u;role="";if(u){try{const s=await F.getDoc(D("staff",u.email.toLowerCase()));role=s.exists()?s.data().role:u.email.toLowerCase()==OWNER?"admin":""}catch{}}route()});
+function route(){const p=location.hash.slice(1),st=p=="kasa"||p=="yonetim",ok=st&&(role=="admin"||(p=="kasa"&&role=="kasa"));
+$("#m").hidden=st;$("#g").hidden=!st||ok;$("#k").hidden=!(ok&&p=="kasa");$("#y").hidden=!(ok&&p=="yonetim");$("#gm").textContent=user&&!ok?user.email+" için yetki yok.":"";
+if(ok&&p=="kasa")kasa();if(ok&&p=="yonetim")yon()}
+addEventListener("hashchange",route);route();
+
+// ---------- MENÜ ----------
+function draw(){const cs=cats.filter(c=>prods.some(p=>p.cat==c.id));
+$("#ct").innerHTML=cs.map(c=>`<button class="chip" data-c="${c.id}">${e(c.n)}</button>`).join("");
+$("#pl").innerHTML=cs.map(c=>`<section id="s-${c.id}"><h2>${e(c.n)}</h2>`+prods.filter(p=>p.cat==c.id).map(p=>`<div class="item">${p.img?`<img class="tile" src="${e(p.img)}" data-z="${p.id}" alt="">`:'<div class="tile">🍽</div>'}<div class="info"><h3>${e(p.name)}</h3><p>${e(p.desc)}</p><b>${TL(p.price)}</b></div>${p.out?'<span class="mu">Tükendi</span>':closed()?"":`<button data-a="${p.id}">Ekle</button>`}</div>`).join("")+"</section>").join("")||"<p>Menü yakında burada olacak.</p>"}
+function ask(p){const gs=parse(p.opt);if(!gs.length)return add(p,[]);pick=p;
+$("#ob").innerHTML=`<h2>${e(p.name)}</h2>`+gs.map((g,gi)=>`<fieldset><legend>${e(g.g)}${g.m?" (çoklu seçim)":""}</legend>`+g.i.map((x,xi)=>`<label class="op"><input type="${g.m?"checkbox":"radio"}" name="g${gi}" value="${xi}"${!g.m&&!xi?" checked":""}>${e(x.n)}${x.p?`<span>+${TL(x.p)}</span>`:""}</label>`).join("")+"</fieldset>").join("")+'<button id="ok" style="width:100%">Sepete ekle</button><button class="gh" id="no" style="width:100%;margin-top:6px">Vazgeç</button>';$("#op").hidden=false}
+const add=(p,sel)=>{const k=p.id+"|"+sel.map(s=>s.n).join(","),l=cart.find(x=>x.k==k);l?l.q++:cart.push({k,id:p.id,n:p.name,sel,q:1});sum()};
+function calc(){const it=cart.map((l,i)=>({...l,i,u:unit(l),pr:prods.find(x=>x.id==l.id)})).filter(l=>l.pr&&!l.pr.out),sub=it.reduce((a,l)=>a+l.u*l.q,0),b=camps.filter(x=>sub>=(x.min||0)).sort((a,c)=>c.pct-a.pct)[0],disc=b?Math.round(sub*b.pct)/100:0,fee=!it.length||(+S.min&&sub>=+S.min)?0:+S.fee||0;return{it,sub,fee,disc,camp:b?.title||"",total:sub-disc+fee}}
+function sum(){const r=calc();$("#cn").textContent=r.it.reduce((a,l)=>a+l.q,0);$("#cb").hidden=!r.it.length;
+$("#items").innerHTML=r.it.map(l=>`<div class="row"><span>${e(l.n)}${l.sel.length?`<br><small class="mu">${e(l.sel.map(s=>s.n).join(", "))}</small>`:""}</span><span><button class="gh" data-m="${l.i}:-1">−</button> ${l.q} <button class="gh" data-m="${l.i}:1">+</button> ${TL(l.u*l.q)}</span></div>`).join("")||'<p class="mu">Sepetin boş.</p>';
+$("#tot").innerHTML=(r.disc?`<div class="row"><span>${e(r.camp)}</span>−${TL(r.disc)}</div>`:"")+(r.fee?`<div class="row"><span>Teslimat</span>${TL(r.fee)}</div>`:"")+`<div class="row"><b>Toplam</b><b>${TL(r.total)}</b></div>`}
+function paint(){const o=cur,L=["Alındı","Hazırlanıyor","Yolda","Teslim edildi"],i=Math.max(0,["new","prep","way","done"].indexOf(o.status)),x=o.status=="cancelled",dn=o.status=="done",left=HOLD-(Date.now()-(+localStorage.ot||0)),h=o.status=="new"&&left>0;
+if(!h&&edit){edit=0;$("#sb").textContent="Siparişi ver"}
+$("#trk").innerHTML=`<div class="card"><b>${x?"Siparişiniz iptal edildi":"Siparişinizin durumu: "+L[i]}</b>`+(h?`<p class="mu">Bir dakika içinde değiştirebilir veya iptal edebilirsiniz: <b id="cd">${Math.ceil(left/1000)}</b> sn</p><div class="row"><button data-ed="1">Siparişi düzenle</button><button class="gh" data-oc="1">İptal et</button></div>`:"")+(x?"":`<div class="steps">${L.map((l,k)=>`<span class="${k<=i?"on":""}">${l}</span>`).join("")}</div>`)+(x||dn?'<button id="x">Kapat</button>':"")+"</div>"}
+function track(){const id=localStorage.oid;if(!id)return;un&&un();un=F.onSnapshot(D("orders",id),s=>{cur=s.data();if(!cur){$("#trk").innerHTML="";return}paint()},()=>{})}
+setInterval(()=>{if(!cur)return;const l=HOLD-(Date.now()-(+localStorage.ot||0)),el=$("#cd");if(el&&l>0)el.textContent=Math.ceil(l/1000);else if(el)paint()},1000);
+(async()=>{try{const s=await F.getDoc(D("settings","main"));S={...S,...(s.exists()?s.data():{})};[cats,prods,camps]=await Promise.all([col("categories"),col("products"),col("campaigns")]);camps=camps.filter(x=>x.active)}catch{}if(!prods.length){demo=1;[cats,prods]=mk()}cats.sort(so);prods.sort(so);
+applyTheme(S.theme);document.title=S.name;$("#camp").innerHTML=camps.map(x=>`<div class="ban">${e(x.title)}: %${x.pct} indirim${x.min?", "+TL(x.min)+" üzeri":""}</div>`).join("")+(demo?'<div class="ban">Örnek menü. Yönetimden ürün ekleyince bu liste kalkar.</div>':"");$("#nm").textContent=S.name;$("#ds").textContent=S.desc||"";$("#cl").hidden=!closed();draw();sum();track()})();
+$("#cb").onclick=()=>$("#cart").hidden=false;$("#cx").onclick=()=>$("#cart").hidden=true;
+$("#f").onsubmit=async ev=>{ev.preventDefault();if(busy)return;if(!edit&&closed())return alert("Şu an sipariş almıyoruz.");if(demo)return alert("Bu bir örnek menüdür. Sipariş için önce yönetimden ürün ekleyin.");const r=calc();if(!r.it.length)return alert("Sepetin boş.");
+const f=ev.target,sb=$("#sb"),o={...Object.fromEntries(new FormData(f)),items:r.it.map(l=>({id:l.id,n:l.n,sel:l.sel,q:l.q,p:l.u})),sub:r.sub,fee:r.fee,disc:r.disc,camp:r.camp,total:r.total};
+busy=1;sb.disabled=true;sb.textContent="Gönderiliyor...";
+try{if(edit){if(Date.now()-(+localStorage.ot||0)>HOLD){edit=0;return alert("Düzenleme süresi doldu.")}await F.updateDoc(D("orders",localStorage.oid),{...o,rev:F.increment(1)});edit=0}
+else{const ref=await F.addDoc(C("orders"),{...o,status:"new",rev:0,day:today(),at:F.serverTimestamp()});localStorage.oid=ref.id;localStorage.ot=Date.now();track()}
+cart=[];f.reset();sum();$("#cart").hidden=true;scrollTo(0,0)}
+catch(er){alert("Sipariş gönderilemedi: "+(er.code||er.message))}
+finally{busy=0;sb.disabled=false;sb.textContent=edit?"Siparişi güncelle":"Siparişi ver"}};
+
+// ---------- KASA ----------
+const SN={"Zil":[[880,.15],[1175,.15],[1568,.3]],"Çan":[[523,.4],[659,.4],[784,.6]],"Bip":[[1000,.12],[0,.08],[1000,.12]],"Melodi":[[660,.15],[784,.15],[880,.15],[1047,.3]],"Alarm":[[880,.18],[660,.18],[880,.18],[660,.18]]};
+const play=n=>{if(FILES[n]){new Audio(FILES[n]).play().catch(()=>{});return}if(!ctx)return;let t=ctx.currentTime;(SN[n]||SN.Zil).forEach(([f,d])=>{if(f){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}t+=d+.03})};
+const lab=()=>$("#snd").textContent=ctx&&ctx.state=="running"?"🔔 Ses açık":"🔕 Sesi aç";
+const unlock=()=>{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.onstatechange=lab;return ctx.resume().then(lab)};
+document.addEventListener("click",()=>{if(ctx&&ctx.state!="running")ctx.resume()},true);
+const note=(t,b)=>{if(window.Notification&&Notification.permission=="granted")new Notification(t,{body:b})};
+const NX={new:["prep","Hazırlanıyor"],prep:["way","Yola çıktı"],way:["done","Teslim edildi"]},LB={new:"Yeni",prep:"Hazırlanıyor",way:"Yolda",done:"Teslim edildi",cancelled:"İptal"};
+let ks=0,all=[],seen=new Map(),first=1,day=today(),us;
+function kasa(){if(ks++)return;F.onSnapshot(D("settings","main"),s=>{if(s.exists())S={...S,...s.data()}});
+for(const[id,k,dv]of[["#sn","sn","Zil"],["#se","se","Alarm"]]){$(id).innerHTML=Object.keys({...SN,...FILES}).map(n=>`<option>${n}</option>`).join("");$(id).value=localStorage[k]||dv;$(id).onchange=()=>{localStorage[k]=$(id).value;unlock().then(()=>play($(id).value))}}
+lab();subk();setInterval(()=>{if(day!=today()){day=today();subk()}},6e4)}
+function subk(){us&&us();first=1;seen=new Map();us=F.onSnapshot(F.query(C("orders"),F.where("day","==",day)),s=>{all=s.docs.map(d=>({id:d.id,...d.data()}));const nw=[],ch=[];
+all.forEach(o=>{const p=seen.get(o.id);if(p===undefined){if(o.status=="new")nw.push(o)}else if((o.rev||0)>p)ch.push(o);seen.set(o.id,o.rev||0)});
+if(!first){if(nw.length){play($("#sn").value);nw.forEach(o=>note("Yeni sipariş",o.name+", "+TL(o.total)))}if(ch.length){if(S.editSound!==false)play($("#se").value);ch.forEach(o=>note("Sipariş değişti",o.name))}}
+first=0;renderk()})}
+const ms=o=>o.at?.toMillis?.()??Date.now(),hm=o=>new Date(ms(o)).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+function renderk(){const L=all.filter(o=>!o.hidden).sort((a,b)=>ms(b)-ms(a)),AC=L.filter(o=>NX[o.status]),Z=L.filter(o=>!NX[o.status]),n=AC.filter(o=>o.status=="new").length;document.title=(n?"("+n+") ":"")+"Kasa";
+const card=o=>`<div class="card s-${o.status}"><div class="row"><b>${e(o.name)}</b><a href="tel:${e(o.phone)}">${e(o.phone)}</a></div><p class="mu">Saat ${hm(o)}</p><p>${e(o.addr)}</p>${o.disc?`<p class="mu">${e(o.camp)}: −${TL(o.disc)}</p>`:""}${o.note?`<p>Not: ${e(o.note)}</p>`:""}${o.rev?'<p class="up">✎ Müşteri siparişi güncelledi</p>':""}<ul>${o.items.map(i=>`<li>${i.q}× ${e(i.n)}${i.sel?.length?` <small class="mu">(${e(i.sel.map(s=>s.n).join(", "))})</small>`:""}</li>`).join("")}</ul><div class="row"><b>${TL(o.total)}</b><span>${LB[o.status]||""}</span></div>`+(NX[o.status]?`<button data-k="${o.id}:${NX[o.status][0]}">${NX[o.status][1]}</button> <button class="gh" data-k="${o.id}:cancelled">İptal</button>`:`<button class="gh" data-k="${o.id}:hide">Listeden sil</button>`)+"</div>";
+let h=AC.map(card).join("");if(!L.length)h="<p>Bugün henüz sipariş yok.</p>";if(Z.length)h+=`<h3 style="margin:16px 0 0">Tamamlananlar (${Z.length})</h3>`+Z.map(card).join("");$("#ol").innerHTML=h}
+
+// ---------- YÖNETİM ----------
+let ys=0,CA=[],PR=[],dirty=0,tm,pid;
+const toast=m=>{const x=$("#tt");x.textContent=m;x.hidden=false;clearTimeout(tm);tm=setTimeout(()=>x.hidden=true,1600)};
+const shrink=file=>new Promise((ok,no)=>{const im=new Image,u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement("canvas"),m=Math.min(im.width,im.height),z=Math.min(500,m);c.width=c.height=z;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);let q=.8,d=c.toDataURL("image/jpeg",q);while(d.length>120000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}ok(d)};im.onerror=()=>no(new Error("görsel okunamadı"));im.src=u});
+const opts=s=>CA.map(c=>`<option value="${c.id}"${c.id==s?" selected":""}>${e(c.n)}</option>`).join("");
+const pcard=p=>`<div class="card pc${p.out?" out":""}" data-id="${p.id}">${p.img?`<img class="tile" src="${e(p.img)}" alt="">`:'<div class="tile">🍽</div>'}<div><input data-f="name" value="${e(p.name)}" aria-label="Ürün adı"><div class="two"><input data-f="price" type="number" step="any" value="${+p.price}" aria-label="Fiyat"><select data-f="cat">${opts(p.cat)}</select></div></div><input data-f="desc" value="${e(p.desc)}" placeholder="Açıklama (isteğe bağlı)" style="grid-column:1/-1"><textarea data-f="opt" rows="3" placeholder="Seçenekler, her satıra bir grup:&#10;Sos: Çikolata, Karamel +10, Fıstık +15&#10;Ekstra*: Muz +10, Dondurma +20&#10;(* = birden fazla seçilebilir, +sayı = ekstra ücret)">${e(p.opt)}</textarea><div><button class="gh" data-ph="${p.id}">Fotoğraf</button>${p.img?`<button class="gh dg" data-phx="${p.id}">Fotoğrafı sil</button>`:""}<button class="gh" data-out="${p.id}:${!p.out}">${p.out?"Satışa aç":"Tükendi yap"}</button><button class="gh dg" data-del="products:${p.id}">Sil</button></div></div>`;
+function paint2(){const a=document.activeElement;if(a&&$("#yp").contains(a)&&a.matches("input,select,textarea")){dirty=1;return}dirty=0;
+const known=new Set(CA.map(c=>c.id)),g=CA.map(c=>[c.n,PR.filter(p=>p.cat==c.id)]),or=PR.filter(p=>!known.has(p.cat));if(or.length)g.push(["Kategorisiz",or]);
+$("#yp").innerHTML=g.filter(x=>x[1].length).map(([n,ps])=>`<h2>${e(n)}</h2>`+ps.map(pcard).join("")).join("")||'<p class="mu">Henüz ürün yok. Önce kategori, sonra ürün ekle.</p>'}
+function yon(){if(ys++)return;const live=(n,f)=>F.onSnapshot(C(n),s=>f(s.docs.map(d=>({id:d.id,...d.data()}))));
+$("#yp").addEventListener("focusout",()=>setTimeout(()=>{if(dirty)paint2()},80));
+$("#pr").innerHTML=Object.keys(TH).map(n=>`<button type="button" class="gh" data-p="${n}">${n}</button>`).join("");$("#ay").oninput=()=>applyTheme(Object.fromEntries(new FormData($("#ay"))));
+F.getDoc(D("settings","main")).then(s=>{const f=$("#ay"),v={...S,...(s.exists()?s.data():{})};for(const k of["name","desc","fee","min"])f.elements[k].value=v[k]??"";f.elements.open.checked=v.open!==false;f.elements.editSound.checked=v.editSound!==false;for(const k in TH.Klasik)f.elements[k].value=(v.theme||TH.Klasik)[k]});
+live("categories",l=>{CA=l.sort(so);$("#yc").innerHTML=l.map(c=>`<span class="pill">${e(c.n)}<button data-del="categories:${c.id}">✕</button></span>`).join("")||'<p class="mu">Henüz kategori yok.</p>';const s=$("#pcs").value;$("#pcs").innerHTML=opts();if(s)$("#pcs").value=s;paint2()});
+live("products",l=>{PR=l.sort(so);$("#imp").hidden=!!l.length;paint2()});
+live("campaigns",l=>$("#kl").innerHTML=l.map(x=>`<div class="box row"><span><b>${e(x.title)}</b><br><small class="mu">%${x.pct} indirim${x.min?", "+TL(x.min)+" üzeri":""}</small></span><span><button class="${x.active?"":"gh"}" data-tg="${x.id}:${!x.active}">${x.active?"Açık":"Kapalı"}</button> <button class="gh dg" data-del="campaigns:${x.id}">Sil</button></span></div>`).join("")||'<p class="mu">Henüz kampanya yok.</p>');
+live("staff",l=>$("#sl").innerHTML=l.map(x=>`<div class="box row"><span>${e(x.id)}<br><small class="mu">${x.role=="admin"?"Yönetici":"Kasa"}</small></span>${x.id==OWNER?"":`<button class="gh dg" data-del="staff:${x.id}">Sil</button>`}</div>`).join(""))}
+$("#pf").onchange=async()=>{const fl=$("#pf").files[0];if(!fl)return;try{await F.updateDoc(D("products",pid),{img:await shrink(fl)});toast("Fotoğraf eklendi")}catch(er){alert("Fotoğraf eklenemedi: "+er.message)}$("#pf").value=""};
+document.onsubmit=async ev=>{const f=ev.target,a=f.dataset.add,s=f.dataset.set;if(!a&&!s)return;ev.preventDefault();const d=Object.fromEntries(new FormData(f));
+if(f.elements.img){const fl=f.elements.img.files[0];delete d.img;if(fl){try{d.img=await shrink(fl)}catch(er){return alert("Fotoğraf eklenemedi: "+er.message)}}}
+for(const k in d)if(f.elements[k]?.type=="number")d[k]=+d[k];
+try{if(a=="staff")await F.setDoc(D("staff",d.email.toLowerCase()),{role:d.role});else if(a)await F.addDoc(C(a),a=="campaigns"?{...d,active:true}:a=="categories"||a=="products"?{...d,o:Date.now()}:d);else{const{bg,card,ink,accent,...x}=d;x.open=f.elements.open.checked;x.editSound=f.elements.editSound.checked;await F.setDoc(D("settings","main"),{...x,theme:{bg,card,ink,accent}},{merge:true})}
+if(a)f.reset();toast(a?"Eklendi":"Kaydedildi")}catch(er){alert("Kaydedilemedi: "+(er.code||er.message))}};
+document.onchange=ev=>{const el=ev.target,k=el.dataset.f;if(!k)return;let v=el.value;if(k=="price"){v=+v;if(!(v>=0))return toast("Geçersiz fiyat")}if(k=="name"){v=v.trim();if(!v)return toast("Ad boş olamaz")}
+F.updateDoc(D("products",el.closest(".pc").dataset.id),{[k]:v}).then(()=>toast("Kaydedildi")).catch(()=>toast("Kaydedilemedi"))};
+
+async function imp(){if(!confirm("Örnek menü yüklensin mi? (8 kategori ve tüm ürünler)"))return;try{const b=F.writeBatch(db);let k=0;for(const[i,[cn,t]]of DEMO.entries()){let id=CA.find(c=>c.n==cn)?.id;if(!id){const rf=F.doc(C("categories"));b.set(rf,{n:cn,o:i});id=rf.id}t.split("|").forEach(x=>{const m=x.match(/^(.*) (\d+)$/);b.set(F.doc(C("products")),{name:m[1],price:+m[2],cat:id,desc:"",o:k++})})}await b.commit();toast("Menü yüklendi")}catch(er){alert("Yüklenemedi: "+(er.code||er.message))}}
+// ---------- TIKLAMALAR ----------
+document.onclick=ev=>{const t=ev.target,d=t.dataset;
+if(d.c)document.getElementById("s-"+d.c).scrollIntoView({behavior:"smooth"});
+else if(d.a)ask(prods.find(p=>p.id==d.a));
+else if(d.z){$("#zm img").src=prods.find(p=>p.id==d.z).img;$("#zm").hidden=false}
+else if(t.closest("#zm"))$("#zm").hidden=true;
+else if(d.m){const[i,n]=d.m.split(":");cart[i].q+=+n;if(cart[i].q<1)cart.splice(i,1);sum()}
+else if(t.id=="ok"){const sel=[];parse(pick.opt).forEach((g,gi)=>document.querySelectorAll(`#ob input[name=g${gi}]:checked`).forEach(x=>sel.push(g.i[+x.value])));add(pick,sel);$("#op").hidden=true}
+else if(t.id=="no")$("#op").hidden=true;
+else if(d.ed){const f=$("#f");for(const k of["name","phone","addr","note"])f.elements[k].value=cur[k]||"";cart=cur.items.map(y=>({k:y.id+"|"+(y.sel||[]).map(s=>s.n).join(","),id:y.id,n:y.n,sel:y.sel||[],q:y.q}));edit=1;$("#sb").textContent="Siparişi güncelle";sum();$("#cart").hidden=false}
+else if(d.oc){if(confirm("Siparişiniz iptal edilsin mi?"))F.updateDoc(D("orders",localStorage.oid),{status:"cancelled"})}
+else if(t.id=="x"){localStorage.removeItem("oid");un&&un();cur=0;$("#trk").innerHTML=""}
+else if(t.id=="gb")A.signInWithPopup(au,new A.GoogleAuthProvider());
+else if(d.o)A.signOut(au);
+else if(t.id=="snd"){unlock().then(()=>play($("#sn").value));window.Notification&&Notification.requestPermission().then(lab)}
+else if(d.k){const[i,s]=d.k.split(":");if(s=="hide"){if(confirm("Listeden silinsin mi?"))F.updateDoc(D("orders",i),{hidden:true})}else if(s!="cancelled"||confirm("Sipariş iptal edilsin mi?"))F.updateDoc(D("orders",i),{status:s})}
+else if(d.t){document.querySelectorAll("#y section").forEach(x=>x.hidden=x.id!="t-"+d.t);document.querySelectorAll("#tb .chip").forEach(b=>b.classList.toggle("on",b.dataset.t==d.t))}
+else if(d.p){const f=$("#ay");for(const k in TH[d.p])f.elements[k].value=TH[d.p][k];applyTheme(TH[d.p])}
+else if(d.ph){pid=d.ph;$("#pf").click()}
+else if(d.phx)F.updateDoc(D("products",d.phx),{img:F.deleteField()});
+else if(d.out){const[i,v]=d.out.split(":");F.updateDoc(D("products",i),{out:v=="true"})}
+else if(d.imp)imp();
+else if(d.tg){const[i,v]=d.tg.split(":");F.updateDoc(D("campaigns",i),{active:v=="true"})}
+else if(d.del){const[c,i]=d.del.split(":");if(c=="categories"&&PR.some(p=>p.cat==i))return alert("Bu kategoride ürün var. Önce ürünleri silin ya da başka kategoriye taşıyın.");if(confirm("Silinsin mi?"))F.deleteDoc(D(c,i))}};
+</script>
